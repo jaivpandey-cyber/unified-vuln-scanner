@@ -1,0 +1,12 @@
+Severity,Title,URL/Location,CWE,Detected by,Instances,Solution
+High,Cross Site Scripting (Reflected),http://lab.local/search.php,CWE-79,Nuclei+ZAP,2,Encode output; use CSP.
+High,CVE-2019-0211 in http Apache httpd 2.4.29,192.168.56.101:80/tcp,,Nmap,1,
+Medium,Admin login page found.,lab.local:80/admin/,,Nikto,1,
+Medium,CVE-2017-15710 in http Apache httpd 2.4.29,192.168.56.101:80/tcp,,Nmap,1,
+Medium,Directory indexing found.,lab.local:80/backup/,,Nikto,1,
+Medium,Exposed backup directory,http://lab.local/backup/,,Nuclei,1,
+Medium,Missing Anti-clickjacking Header,http://lab.local/,CWE-1021,ZAP,1,Set X-Frame-Options or CSP frame-ancestors.
+Low,Cookie No HttpOnly Flag,http://lab.local/login.php,CWE-1004,ZAP,1,Set HttpOnly.
+Low,The X-Content-Type-Options header is not set.,lab.local:80/,,Nikto,1,
+Info,Open port 22 (ssh OpenSSH 7.6),192.168.56.101:22/tcp,,Nmap,1,
+Info,Open port 80 (http Apache httpd 2.4.29),192.168.56.101:80/tcp,,Nmap,1,

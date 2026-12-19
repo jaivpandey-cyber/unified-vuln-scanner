@@ -1,0 +1,4 @@
+{"host":"lab.local","port":"80","vulnerabilities":[
+{"id":"999957","method":"GET","url":"/","msg":"The X-Content-Type-Options header is not set.","references":""},
+{"id":"000001","method":"GET","url":"/admin/","msg":"Admin login page found.","references":""},
+{"id":"000002","method":"GET","url":"/backup/","msg":"Directory indexing found.","references":""}]}

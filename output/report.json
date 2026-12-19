@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "target": "http://lab.local",
+    "sources": [
+      "nikto",
+      "nmap",
+      "nuclei",
+      "zap"
+    ],
+    "raw_count": 12
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 5,
+    "Low": 2,
+    "Info": 2
+  },
+  "findings": [
+    {
+      "tool_list": [
+        "Nuclei",
+        "ZAP"
+      ],
+      "severity": "High",
+      "title": "Cross Site Scripting (Reflected)",
+      "url": "http://lab.local/search.php",
+      "cwe": "CWE-79",
+      "description": "Reflected XSS in search parameter.",
+      "solution": "Encode output; use CSP.",
+      "evidence": "alert(1)",
+      "reference": "https://owasp.org/www-community/attacks/xss/",
+      "instances": 2
+    },
+    {
+      "tool_list": [
+        "Nmap"
+      ],
+      "severity": "High",
+      "title": "CVE-2019-0211 in http Apache httpd 2.4.29",
+      "url": "192.168.56.101:80/tcp",
+      "cwe": "",
+      "description": "CVSS 7.2 reported by NSE script vulners",
+      "solution": "",
+      "evidence": "",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2019-0211",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nikto"
+      ],
+      "severity": "Medium",
+      "title": "Admin login page found.",
+      "url": "lab.local:80/admin/",
+      "cwe": "",
+      "description": "Admin login page found.",
+      "solution": "",
+      "evidence": "GET /admin/",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nmap"
+      ],
+      "severity": "Medium",
+      "title": "CVE-2017-15710 in http Apache httpd 2.4.29",
+      "url": "192.168.56.101:80/tcp",
+      "cwe": "",
+      "description": "CVSS 5.0 reported by NSE script vulners",
+      "solution": "",
+      "evidence": "",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2017-15710",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nikto"
+      ],
+      "severity": "Medium",
+      "title": "Directory indexing found.",
+      "url": "lab.local:80/backup/",
+      "cwe": "",
+      "description": "Directory indexing found.",
+      "solution": "",
+      "evidence": "GET /backup/",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nuclei"
+      ],
+      "severity": "Medium",
+      "title": "Exposed backup directory",
+      "url": "http://lab.local/backup/",
+      "cwe": "",
+      "description": "Backups exposed",
+      "solution": "",
+      "evidence": "",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "ZAP"
+      ],
+      "severity": "Medium",
+      "title": "Missing Anti-clickjacking Header",
+      "url": "http://lab.local/",
+      "cwe": "CWE-1021",
+      "description": "No X-Frame-Options.",
+      "solution": "Set X-Frame-Options or CSP frame-ancestors.",
+      "evidence": "",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "ZAP"
+      ],
+      "severity": "Low",
+      "title": "Cookie No HttpOnly Flag",
+      "url": "http://lab.local/login.php",
+      "cwe": "CWE-1004",
+      "description": "Session cookie readable by JS.",
+      "solution": "Set HttpOnly.",
+      "evidence": "",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nikto"
+      ],
+      "severity": "Low",
+      "title": "The X-Content-Type-Options header is not set.",
+      "url": "lab.local:80/",
+      "cwe": "",
+      "description": "The X-Content-Type-Options header is not set.",
+      "solution": "",
+      "evidence": "GET /",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nmap"
+      ],
+      "severity": "Info",
+      "title": "Open port 22 (ssh OpenSSH 7.6)",
+      "url": "192.168.56.101:22/tcp",
+      "cwe": "",
+      "description": "Service detected: ssh OpenSSH 7.6",
+      "solution": "",
+      "evidence": "",
+      "reference": "",
+      "instances": 1
+    },
+    {
+      "tool_list": [
+        "Nmap"
+      ],
+      "severity": "Info",
+      "title": "Open port 80 (http Apache httpd 2.4.29)",
+      "url": "192.168.56.101:80/tcp",
+      "cwe": "",
+      "description": "Service detected: http Apache httpd 2.4.29",
+      "solution": "",
+      "evidence": "",
+      "reference": "",
+      "instances": 1
+    }
+  ]
+}

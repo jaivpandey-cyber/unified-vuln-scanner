@@ -1,0 +1,2 @@
+{"template-id":"xss-reflected","info":{"name":"Cross Site Scripting (Reflected)","severity":"high","description":"Reflected XSS","classification":{"cwe-id":["cwe-79"]},"remediation":"Sanitize input"},"matched-at":"http://lab.local/search.php?q=x"}
+{"template-id":"exposed-backup","info":{"name":"Exposed backup directory","severity":"medium","description":"Backups exposed"},"matched-at":"http://lab.local/backup/"}

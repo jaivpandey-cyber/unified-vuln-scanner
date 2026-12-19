@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Unified Vulnerability Report</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#1b2a41;color:#fff;padding:24px 32px} main{padding:24px 32px}
+.cards{display:flex;gap:12px;margin-bottom:16px} .card{background:#fff;padding:14px 22px;border-radius:6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 1px 3px #0002}
+.card b{font-size:28px} .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 1px 3px #0002} th,td{padding:10px;border-bottom:1px solid #e5e8eb;text-align:left;vertical-align:top;font-size:14px}
+th{background:#eceff3} .sev{color:#fff;padding:2px 8px;border-radius:10px;font-size:12px} .tag{background:#e3eaf3;padding:2px 7px;border-radius:4px;font-size:12px;margin-right:3px}
+.corr{color:#2e7d32;font-size:12px} .url{word-break:break-all;font-family:monospace;font-size:12px} button{margin:0 6px 12px 0;padding:6px 12px;cursor:pointer}
+details{margin-top:6px;font-size:13px;color:#444} footer{padding:16px 32px;color:#777;font-size:12px}
+</style></head><body>
+<header><h1>Unified Vulnerability Report</h1>
+<div>Target: <b>http://lab.local</b> &nbsp;|&nbsp; Generated: 2026-12-19 15:17 &nbsp;|&nbsp; Sources: nikto, nmap, nuclei, zap</div></header>
+<main><div class="cards"><div class="card" style="border-top:4px solid #7b1fa2"><b>0</b><span>Critical</span></div><div class="card" style="border-top:4px solid #d32f2f"><b>2</b><span>High</span></div><div class="card" style="border-top:4px solid #f57c00"><b>5</b><span>Medium</span></div><div class="card" style="border-top:4px solid #fbc02d"><b>2</b><span>Low</span></div><div class="card" style="border-top:4px solid #1976d2"><b>2</b><span>Info</span></div></div><div class="bar"><div style="flex:0.0001;background:#7b1fa2" title="Critical: 0"></div><div style="flex:2;background:#d32f2f" title="High: 2"></div><div style="flex:5;background:#f57c00" title="Medium: 5"></div><div style="flex:2;background:#fbc02d" title="Low: 2"></div><div style="flex:2;background:#1976d2" title="Info: 2"></div></div>
+<p><b>11</b> unique findings after de-duplication (from 12 raw results).</p>
+<div><button onclick="flt('Critical')">Critical</button><button onclick="flt('High')">High</button><button onclick="flt('Medium')">Medium</button><button onclick="flt('Low')">Low</button><button onclick="flt('Info')">Info</button><button onclick="flt('')">All</button></div>
+<table id="t"><tr><th>#</th><th>Severity</th><th>Finding</th><th>Location</th><th>CWE</th><th>Detected by</th></tr><tr data-sev="High">
+<td>1</td><td><span class="sev" style="background:#d32f2f">High</span></td>
+<td><b>Cross Site Scripting (Reflected)</b> <span class="corr" title="Reported by multiple tools">&#10003; corroborated</span><details><summary>Details</summary>
+<p><b>Description:</b> Reflected XSS in search parameter.</p><p><b>Evidence:</b> alert(1)</p>
+<p><b>Solution:</b> Encode output; use CSP.</p><p><b>Reference:</b> https://owasp.org/www-community/attacks/xss/</p></details></td>
+<td class="url">http://lab.local/search.php</td><td>CWE-79</td><td><span class="tag">Nuclei</span> <span class="tag">ZAP</span></td></tr><tr data-sev="High">
+<td>2</td><td><span class="sev" style="background:#d32f2f">High</span></td>
+<td><b>CVE-2019-0211 in http Apache httpd 2.4.29</b><details><summary>Details</summary>
+<p><b>Description:</b> CVSS 7.2 reported by NSE script vulners</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> https://nvd.nist.gov/vuln/detail/CVE-2019-0211</p></details></td>
+<td class="url">192.168.56.101:80/tcp</td><td>-</td><td><span class="tag">Nmap</span></td></tr><tr data-sev="Medium">
+<td>3</td><td><span class="sev" style="background:#f57c00">Medium</span></td>
+<td><b>Admin login page found.</b><details><summary>Details</summary>
+<p><b>Description:</b> Admin login page found.</p><p><b>Evidence:</b> GET /admin/</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">lab.local:80/admin/</td><td>-</td><td><span class="tag">Nikto</span></td></tr><tr data-sev="Medium">
+<td>4</td><td><span class="sev" style="background:#f57c00">Medium</span></td>
+<td><b>CVE-2017-15710 in http Apache httpd 2.4.29</b><details><summary>Details</summary>
+<p><b>Description:</b> CVSS 5.0 reported by NSE script vulners</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> https://nvd.nist.gov/vuln/detail/CVE-2017-15710</p></details></td>
+<td class="url">192.168.56.101:80/tcp</td><td>-</td><td><span class="tag">Nmap</span></td></tr><tr data-sev="Medium">
+<td>5</td><td><span class="sev" style="background:#f57c00">Medium</span></td>
+<td><b>Directory indexing found.</b><details><summary>Details</summary>
+<p><b>Description:</b> Directory indexing found.</p><p><b>Evidence:</b> GET /backup/</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">lab.local:80/backup/</td><td>-</td><td><span class="tag">Nikto</span></td></tr><tr data-sev="Medium">
+<td>6</td><td><span class="sev" style="background:#f57c00">Medium</span></td>
+<td><b>Exposed backup directory</b><details><summary>Details</summary>
+<p><b>Description:</b> Backups exposed</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">http://lab.local/backup/</td><td>-</td><td><span class="tag">Nuclei</span></td></tr><tr data-sev="Medium">
+<td>7</td><td><span class="sev" style="background:#f57c00">Medium</span></td>
+<td><b>Missing Anti-clickjacking Header</b><details><summary>Details</summary>
+<p><b>Description:</b> No X-Frame-Options.</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> Set X-Frame-Options or CSP frame-ancestors.</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">http://lab.local/</td><td>CWE-1021</td><td><span class="tag">ZAP</span></td></tr><tr data-sev="Low">
+<td>8</td><td><span class="sev" style="background:#fbc02d">Low</span></td>
+<td><b>Cookie No HttpOnly Flag</b><details><summary>Details</summary>
+<p><b>Description:</b> Session cookie readable by JS.</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> Set HttpOnly.</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">http://lab.local/login.php</td><td>CWE-1004</td><td><span class="tag">ZAP</span></td></tr><tr data-sev="Low">
+<td>9</td><td><span class="sev" style="background:#fbc02d">Low</span></td>
+<td><b>The X-Content-Type-Options header is not set.</b><details><summary>Details</summary>
+<p><b>Description:</b> The X-Content-Type-Options header is not set.</p><p><b>Evidence:</b> GET /</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">lab.local:80/</td><td>-</td><td><span class="tag">Nikto</span></td></tr><tr data-sev="Info">
+<td>10</td><td><span class="sev" style="background:#1976d2">Info</span></td>
+<td><b>Open port 22 (ssh OpenSSH 7.6)</b><details><summary>Details</summary>
+<p><b>Description:</b> Service detected: ssh OpenSSH 7.6</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">192.168.56.101:22/tcp</td><td>-</td><td><span class="tag">Nmap</span></td></tr><tr data-sev="Info">
+<td>11</td><td><span class="sev" style="background:#1976d2">Info</span></td>
+<td><b>Open port 80 (http Apache httpd 2.4.29)</b><details><summary>Details</summary>
+<p><b>Description:</b> Service detected: http Apache httpd 2.4.29</p><p><b>Evidence:</b> -</p>
+<p><b>Solution:</b> -</p><p><b>Reference:</b> -</p></details></td>
+<td class="url">192.168.56.101:80/tcp</td><td>-</td><td><span class="tag">Nmap</span></td></tr></table></main>
+<footer>For authorized security testing only. Severity for Nikto is heuristic; verify all findings manually before reporting.</footer>
+<script>function flt(s){document.querySelectorAll('#t tr[data-sev]').forEach(r=>r.style.display=(!s||r.dataset.sev===s)?'':'none')}</script>
+</body></html>

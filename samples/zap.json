@@ -1,0 +1,4 @@
+{"site":[{"@name":"http://lab.local","alerts":[
+{"name":"Cross Site Scripting (Reflected)","riskcode":"3","cweid":"79","desc":"<p>Reflected XSS in search parameter.</p>","solution":"<p>Encode output; use CSP.</p>","reference":"https://owasp.org/www-community/attacks/xss/","instances":[{"uri":"http://lab.local/search.php","param":"q","evidence":"<script>alert(1)</script>"}]},
+{"name":"Missing Anti-clickjacking Header","riskcode":"2","cweid":"1021","desc":"<p>No X-Frame-Options.</p>","solution":"<p>Set X-Frame-Options or CSP frame-ancestors.</p>","instances":[{"uri":"http://lab.local/"}]},
+{"name":"Cookie No HttpOnly Flag","riskcode":"1","cweid":"1004","desc":"<p>Session cookie readable by JS.</p>","solution":"<p>Set HttpOnly.</p>","instances":[{"uri":"http://lab.local/login.php"}]}]}]}
